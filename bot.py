@@ -1046,61 +1046,6 @@ async def stop_autoquiz_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 
 # ----------------- STANDARD EVENT & ADMIN HANDLERS ----------------- #
 
-async def groups_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    user = update.effective_user
-    msg = update.message
-    if not user or not is_bot_owner(user.id) or not msg:
-        if msg:
-            await msg.reply_text("⛔ <b>Access Denied</b>\n\n<i>Only Bot Owner can view group lists.</i>", parse_mode=ParseMode.HTML)
-        return
-
-    all_chats = await db.get_all_broadcast_chats()
-    groups = [c for c in all_chats if c.get("chat_type") in ["group", "supergroup"]]
-
-    if not groups:
-        await msg.reply_text("❌ <b>No Groups Found</b>\n\n<i>The bot is not added to any groups currently.</i>", parse_mode=ParseMode.HTML)
-        return
-
-    active_groups = []
-    
-    # Check karein ki bot kis-kis group mein abhi bhi real mein present hai
-    for g in groups:
-        g_id = g.get("chat_id")
-        try:
-            # Telegram API se check karte hain ki chat ka member bot hai ya nahi
-            member = await context.bot.get_chat_member(chat_id=g_id, user_id=context.bot.id)
-            # Agar bot left ya kicked status mein nahi hai
-            if member.status not in [ChatMemberStatus.LEFT, ChatMemberStatus.BANNED]:
-                active_groups.append(g)
-            else:
-                # Agar nikal diya gaya hai toh database se uda do
-                await db.delete_chat(g_id)
-        except Exception:
-            # Agar koi error aaye (jaise bot ko kick kar diya gaya ho ya chat not found ho)
-            await db.delete_chat(g_id)
-
-    if not active_groups:
-        await msg.reply_text("❌ <b>No Active Groups Found</b>\n\n<i>The bot is not currently active in any groups.</i>", parse_mode=ParseMode.HTML)
-        return
-
-    group_lines = []
-    for idx, g in enumerate(active_groups, 1):
-        g_title = html.escape(g.get("chat_title", "Unnamed Group"))
-        g_id = g.get("chat_id")
-        interval = g.get("interval_minutes", 30)
-        status = "🟢 Active" if g.get("is_active") == 1 else "⏸️ Paused"
-        
-        line = f"{idx}. <b>{g_title}</b>\n   🆔 ID: <code>{g_id}</code>\n   ⏱️ Interval: {interval}m | Status: {status}"
-        group_lines.append(line)
-
-    text = f"📋 <b>Bot Real Active Groups List ({len(active_groups)})</b>\n\n" + "\n\n".join(group_lines)
-    
-    if len(text) > 4000:
-        for i in range(0, len(text), 4000):
-            await msg.reply_text(text[i:i+4000], parse_mode=ParseMode.HTML)
-    else:
-        await msg.reply_text(text, parse_mode=ParseMode.HTML)
-
 async def chat_member_update(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     res = update.my_chat_member
     if not res:
@@ -1435,7 +1380,6 @@ def main() -> None:
     app.add_handler(CommandHandler("broadcast", broadcast_cmd))
     app.add_handler(CommandHandler("set_interval", set_interval_cmd))
     app.add_handler(CommandHandler("reload", reload_cmd))
-    app.add_handler(CommandHandler("groups", groups_cmd))
     
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
