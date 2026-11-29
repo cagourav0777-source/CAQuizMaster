@@ -1046,6 +1046,43 @@ async def stop_autoquiz_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 
 # ----------------- STANDARD EVENT & ADMIN HANDLERS ----------------- #
 
+async def groups_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    user = update.effective_user
+    msg = update.message
+    if not user or not is_bot_owner(user.id) or not msg:
+        if msg:
+            await msg.reply_text("⛔ <b>Access Denied</b>\n\n<i>Only Bot Owner can view group lists.</i>", parse_mode=ParseMode.HTML)
+        return
+
+    # Database se saare active groups ya chats fetch karein
+    all_chats = await db.get_all_broadcast_chats()
+    groups = [c for c in all_chats if c.get("chat_type") in ["group", "supergroup"]]
+
+    if not groups:
+        await msg.reply_text("❌ <b>No Groups Found</b>\n\n<i>The bot is not added to any groups currently.</i>", parse_mode=ParseMode.HTML)
+        return
+
+    group_lines = []
+    for idx, g in enumerate(groups, 1):
+        g_title = html.escape(g.get("chat_title", "Unnamed Group"))
+        g_id = g.get("chat_id")
+        interval = g.get("interval_minutes", 30)
+        status = "🟢 Active" if g.get("is_active") == 1 else "⏸️ Paused"
+        
+        line = f"{idx}. <b>{g_title}</b>\n   🆔 ID: <code>{g_id}</code>\n   ⏱️ Interval: {interval}m | Status: {status}"
+        group_lines.append(line)
+
+    # Agar list bahut badi hai toh message split karne ki zaroorat pad sakti hai, 
+    # par filhal hum ek message ya chunks mein bhej sakte hain. Yahan hum text join kar rahe hain.
+    text = f"📋 <b>Bot Active Groups List ({len(groups)})</b>\n\n" + "\n\n".join(group_lines)
+    
+    # Telegram message ki max limit 4096 characters hoti hai, agar zyada groups hain toh chunks mein bhejein:
+    if len(text) > 4000:
+        for i in range(0, len(text), 4000):
+            await msg.reply_text(text[i:i+4000], parse_mode=ParseMode.HTML)
+    else:
+        await msg.reply_text(text, parse_mode=ParseMode.HTML)
+
 async def chat_member_update(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     res = update.my_chat_member
     if not res:
@@ -1380,6 +1417,7 @@ def main() -> None:
     app.add_handler(CommandHandler("broadcast", broadcast_cmd))
     app.add_handler(CommandHandler("set_interval", set_interval_cmd))
     app.add_handler(CommandHandler("reload", reload_cmd))
+    app.add_handler(CommandHandler("groups", groups_cmd))
     
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
