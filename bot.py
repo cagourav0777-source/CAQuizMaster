@@ -1054,7 +1054,6 @@ async def groups_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
             await msg.reply_text("⛔ <b>Access Denied</b>\n\n<i>Only Bot Owner can view group lists.</i>", parse_mode=ParseMode.HTML)
         return
 
-    # Database se saare active groups ya chats fetch karein
     all_chats = await db.get_all_broadcast_chats()
     groups = [c for c in all_chats if c.get("chat_type") in ["group", "supergroup"]]
 
@@ -1062,8 +1061,30 @@ async def groups_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         await msg.reply_text("❌ <b>No Groups Found</b>\n\n<i>The bot is not added to any groups currently.</i>", parse_mode=ParseMode.HTML)
         return
 
+    active_groups = []
+    
+    # Check karein ki bot kis-kis group mein abhi bhi real mein present hai
+    for g in groups:
+        g_id = g.get("chat_id")
+        try:
+            # Telegram API se check karte hain ki chat ka member bot hai ya nahi
+            member = await context.bot.get_chat_member(chat_id=g_id, user_id=context.bot.id)
+            # Agar bot left ya kicked status mein nahi hai
+            if member.status not in [ChatMemberStatus.LEFT, ChatMemberStatus.BANNED]:
+                active_groups.append(g)
+            else:
+                # Agar nikal diya gaya hai toh database se uda do
+                await db.delete_chat(g_id)
+        except Exception:
+            # Agar koi error aaye (jaise bot ko kick kar diya gaya ho ya chat not found ho)
+            await db.delete_chat(g_id)
+
+    if not active_groups:
+        await msg.reply_text("❌ <b>No Active Groups Found</b>\n\n<i>The bot is not currently active in any groups.</i>", parse_mode=ParseMode.HTML)
+        return
+
     group_lines = []
-    for idx, g in enumerate(groups, 1):
+    for idx, g in enumerate(active_groups, 1):
         g_title = html.escape(g.get("chat_title", "Unnamed Group"))
         g_id = g.get("chat_id")
         interval = g.get("interval_minutes", 30)
@@ -1072,11 +1093,8 @@ async def groups_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
         line = f"{idx}. <b>{g_title}</b>\n   🆔 ID: <code>{g_id}</code>\n   ⏱️ Interval: {interval}m | Status: {status}"
         group_lines.append(line)
 
-    # Agar list bahut badi hai toh message split karne ki zaroorat pad sakti hai, 
-    # par filhal hum ek message ya chunks mein bhej sakte hain. Yahan hum text join kar rahe hain.
-    text = f"📋 <b>Bot Active Groups List ({len(groups)})</b>\n\n" + "\n\n".join(group_lines)
+    text = f"📋 <b>Bot Real Active Groups List ({len(active_groups)})</b>\n\n" + "\n\n".join(group_lines)
     
-    # Telegram message ki max limit 4096 characters hoti hai, agar zyada groups hain toh chunks mein bhejein:
     if len(text) > 4000:
         for i in range(0, len(text), 4000):
             await msg.reply_text(text[i:i+4000], parse_mode=ParseMode.HTML)
