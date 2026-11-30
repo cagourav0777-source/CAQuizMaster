@@ -1021,3 +1021,59 @@ B) False
 Ans: A
 Exp: The Cash Book is a subsidiary book because transactions are recorded directly in it, and also a principal book because it serves as the cash and bank ledger accounts whose balances are transferred to the Trial Balance.
 Sub: Accounts - May 2026
+
+---
+
+Q: An enterprise selecting FIFO or Weighted average method etc. for valuation of inventory is not a selection of accounting policy.
+A) True
+B) False
+Ans: B
+Exp: The method selected by an enterprise for valuation of inventories (such as FIFO or weighted average) is called an accounting policy.
+Sub: Accounting - Sept 26
+
+---
+
+Q: If an amount is posted in the wrong account or written on the wrong side or totals/balance are wrong, it will be a case of "Error of principle".
+A) True
+B) False
+Ans: B
+Exp: Posting in the wrong account, wrong side, or wrong totalling/balancing is a case of Error of Commission, not Error of Principle.
+Sub: Accounting - Sept 26
+
+---
+
+Q: Discount column of cash book does not record the trade discount.
+A) True
+B) False
+Ans: A
+Exp: Discount column of cash book records only cash discount; trade discount is not recorded in the books of accounts.
+Sub: Accounting - Sept 26
+
+---
+
+Q: For debentures issued by unlisted companies (other than AIFIs, Banking companies, NBFCs and HFCs), Debenture Redemption Reserve is adequate if it is 15% of the value of Debentures issued.
+A) True
+B) False
+Ans: B
+Exp: For such unlisted companies, Debenture Redemption Reserve (DRR) is considered adequate if it is 10% of the value of outstanding debentures.
+Sub: Accounting - Sept 26
+
+---
+
+Q: Fees received for life membership from some members by a non-profit organization (NPO), to be capitalized in the books of NPO.
+A) True
+B) False
+Ans: A
+Exp: Life membership fees is a non-recurring capital receipt, so it is capitalized and directly added to the capital fund or general fund.
+Sub: Accounting - Sept 26
+
+---
+
+Q: A company may issue fully paid bonus shares to its shareholders utilizing both Revenue reserves as well as capital reserves including revaluation reserves.
+A) True
+B) False
+Ans: B
+Exp: Both revenue and capital reserves can be utilized for issuing fully paid bonus shares, except revaluation reserves.
+Sub: Accounting - Sept 26
+
+---
