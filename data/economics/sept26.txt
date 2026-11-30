@@ -1,0 +1,978 @@
+Q: A consumer buys 120 units of a commodity at Rs. 10 per unit. If the price elasticity of demand is 1.25, how many units will he buy at Rs. 15 per unit of the same commodity?
+A) 45
+B) 75
+C) 55
+D) 60
+Ans: A
+Exp: Ep = (% change in Q) / (% change in P). Here, % change in P = (5/10)*100 = 50%. So, 1.25 = (% change in Q)/50 => % change in Q = 62.5% fall. New quantity = 120 - (62.5% of 120) = 120 - 75 = 45 units.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: When some people start investing money in share market then many other people start following those people without considering its advantages and disadvantages. This is the example of -
+A) Snob effect
+B) Veblen effect
+C) Bandwagon effect
+D) Marshal effect
+Ans: C
+Exp: Bandwagon effect refers to the desire to purchase or do something because others are doing it (following the crowd).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The total revenue, when price increases, in case of inelastic demand, will -
+A) Increase
+B) Decrease
+C) Remain the same
+D) Become zero
+Ans: A
+Exp: When demand is inelastic (Ep < 1), price and total revenue move in the same direction. Thus, an increase in price leads to an increase in total revenue.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In case of perfect elastic supply, the supply curve becomes horizontal. The elasticity of supply shall be
+A) Zero
+B) Less than one
+C) Equal to one
+D) Infinite
+Ans: D
+Exp: A horizontal supply curve parallel to the X-axis indicates that any quantity can be supplied at a given price, meaning elasticity of supply is infinite.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not a characteristic of labour, as a factor of production?
+A) There is always rapid adjustment of supply of labour to the demand for it
+B) Labour is mobile
+C) Labour is perishable
+D) All labour may not be productive
+Ans: A
+Exp: Supply of labour cannot be adjusted rapidly to changes in demand because training and population growth take time.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Graphically, consumer surplus represents a ______ area below the demand curve and above the price line.
+A) Rectangular
+B) Triangular
+C) Square
+D) Oval
+Ans: B
+Exp: With a linear downward-sloping demand curve and a horizontal price line, the area enclosed below the demand curve and above the price line forms a triangle.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not a characteristic of land as a factor of production?
+A) Land is immobile
+B) Land is homogeneous
+C) Land is a passive factor
+D) Supply of land is fixed
+Ans: B
+Exp: Land is heterogeneous in nature because different plots of land vary in fertility, location, and productivity.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Capital in the form of road and bridges etc. may be categorised into
+A) Circulating capital
+B) Individual capital
+C) Human capital
+D) Social capital
+Ans: D
+Exp: Social capital belongs to society as a whole in the form of public infrastructure like roads, bridges, and public utilities.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: For any particular level of output, which of the following relationship holds true? (Σ = Summation)
+A) TR = Σ MR
+B) MR = Σ TR
+C) TR = AR
+D) MR = Σ AR
+Ans: A
+Exp: Total Revenue (TR) is the sum of Marginal Revenues (MR) earned from selling each successive unit of output.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In the context of changes in demand and supply, the supply curve shifting to the left indicates
+A) An increase in demand
+B) An increase in supply
+C) A decrease in demand
+D) A decrease in supply
+Ans: D
+Exp: A leftward shift of the supply curve shows that a lesser quantity is supplied at the same price, which represents a decrease in supply.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The trade policies of the Government, which may limit the trading of a commodity within the country, is the feature associated with which type of markets?
+A) Local Markets
+B) Regional Markets
+C) National Markets
+D) International Markets
+Ans: C
+Exp: National markets are restricted within national boundaries due to government trade policies, tariffs, and regulations.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Under short run equilibrium of a competitive firm, where AR = ATC which of the following situation may arise?
+A) The firm earns normal profits
+B) The firm earns maximum profits
+C) The firm earns super normal profits
+D) The firm earns no profit no loss
+Ans: A
+Exp: When Average Revenue equals Average Total Cost (AR = ATC), the firm covers all explicit and implicit costs, earning normal profits.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following expression depicts the relationship between Marginal Revenue (MR), Average Revenue (AR) and Price Elasticity of Demand (e)?
+A) MR = AR x (e+1)/e
+B) AR = MR x (e+1)/e
+C) MR = AR x (e-1)/e
+D) MR = AR x e/(e-1)
+Ans: C
+Exp: The standard formula relating MR, AR, and elasticity (e) is MR = AR * [(e - 1) / e].
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Total revenue will be maximum where elasticity is equal to
+A) One
+B) Zero
+C) Infinity
+D) Negative
+Ans: A
+Exp: At the midpoint of a linear demand curve, price elasticity of demand is equal to 1 (unitary elastic), MR is zero, and Total Revenue is at its maximum.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In which phase of business cycle, the actual demand stagnates. This is the end of expansion and it occurs when economic growth has reached a point where it will stabilise for a short time and then move in the reverse direction?
+A) Expansion
+B) Peak
+C) Trough
+D) Recovery
+Ans: B
+Exp: The peak refers to the top or highest point of the business cycle where expansion ends and economic activity stagnates before contracting.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Bilateral monopoly is a combination of which of the following two markets?
+A) Monopoly and Monopsony
+B) Monopoly and Oligopsony
+C) Duopoly and Monopolistic competition
+D) Perfect competition and Oligopsony
+Ans: A
+Exp: A bilateral monopoly exists when there is a single seller (monopoly) facing a single buyer (monopsony) in the market.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Mobile telephones and internet service providers in India falls under which type of market classification?
+A) Monopoly
+B) Monopolistic competition
+C) Oligopoly
+D) Perfect competition
+Ans: C
+Exp: Telecom and internet services in India are dominated by a few large firms (like Jio, Airtel, Vi), making it an oligopoly market.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not a feature of business cycles?
+A) Business cycles do not exhibit the same regularity
+B) Business cycles are caused by varying factors
+C) The length of each business cycle phase is same
+D) Business cycles have serious consequences on the well-being of the society
+Ans: C
+Exp: Business cycles vary in intensity and duration; the length of each phase is not fixed or identical across cycles.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which institution is primarily responsible for compilation of National Accounts Statistics in India?
+A) Reserve Bank of India (RBI)
+B) NITI Aayog
+C) Central Statistical Organisation (CSO) under MOSPI
+D) Ministry of Finance
+Ans: C
+Exp: The Central Statistical Organisation (CSO) under the Ministry of Statistics and Programme Implementation (MoSPI) compiles National Accounts Statistics in India.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: National income or NNP at factor cost is equal to
+A) Sum of domestic factor incomes only
+B) Sum of domestic factor incomes and net factor income from abroad
+C) GDP at market prices plus indirect taxes
+D) Gross national product at factor cost plus depreciation
+Ans: B
+Exp: NNP at Factor Cost = NDP at Factor Cost (sum of domestic factor incomes) + Net Factor Income from Abroad (NFIA).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which one of the following correctly defines the Average Propensity to Consume (APC)?
+A) APC = ΔC / ΔY
+B) APC = C / Y
+C) APC = 1 - MPC
+D) APC = Y / C
+Ans: B
+Exp: Average Propensity to Consume (APC) is the ratio of total consumption expenditure (C) to total income (Y).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: A deflationary or recessionary gap arises when
+A) Aggregate demand at the full-employment level is greater than the output at full employment.
+B) Aggregate demand for an amount of output is less than the full-employment level of output.
+C) Equilibrium level of income exceeds the potential GDP.
+D) Aggregate demand equals aggregate supply at full employment.
+Ans: B
+Exp: A deflationary gap occurs when actual aggregate demand falls short of the aggregate output required to maintain full employment.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: An increase in investment by Rs. 150 Crores leads to increase in the national income by Rs. 600 Crores. What will be the value of marginal propensity to consume?
+A) 0.15
+B) 0.20
+C) 0.25
+D) 0.75
+Ans: D
+Exp: Multiplier (K) = ΔY / ΔI = 600 / 150 = 4. Since K = 1 / (1 - MPC), 4 = 1 / (1 - MPC) => 1 - MPC = 0.25 => MPC = 0.75.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: With reference to Keynes Theory of Determination of National Income, consumption expenditure is determined by
+A) Amount of wages, rent and interest
+B) Disposable income
+C) Amount of Investments
+D) Government Taxes and Subsidies
+Ans: B
+Exp: According to Keynes' psychological law of consumption, aggregate consumption expenditure is primarily a function of disposable income.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not an objective of Fiscal Responsibility and Budget Management (FRBM) Act, 2003?
+A) Inter-generational equity and fiscal management
+B) Short run macroeconomic stability
+C) Better coordination between fiscal and monetary policy
+D) Transparency in fiscal operation of Government
+Ans: B
+Exp: The FRBM Act, 2003 aims at long-term macroeconomic stability, inter-generational equity, fiscal transparency, and policy coordination—not short-run stability.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The Theory of Public Finance (1959) introduced by Richard Musgrave is concerned with the following functions of Government:
+A) Resource allocation only
+B) Income redistribution and macro-economic stabilisation both
+C) Resource allocation and macro-economic stabilization both
+D) Resource allocation, income redistribution and macro-economic stabilization
+Ans: D
+Exp: Richard Musgrave classified the economic functions of the government into three branches: allocation, distribution, and stabilization.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The government budget of a country primarily serves which of the following purpose?
+A) It is only a legal record of past year's actual receipts and expenditures
+B) It is a policy instrument used to regulate and restructure a country's economic priorities
+C) It is merely a compilation of tax proposals for the next financial year
+D) It is a statement restricted to the receipts and expenditures of public sector enterprises only
+Ans: B
+Exp: Beyond accounting, a government budget serves as a vital macroeconomic policy tool to allocate resources, redistribute income, and stabilize the economy.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In an economy, the total number of transactions are 1,500 Crores (T), average price level (P) is 4 and money supply (M) is Rs. 1000 Crores. According to Fisher's equation, calculate the transaction velocity of circulation of money (V).
+A) 2
+B) 4
+C) 6
+D) 8
+Ans: C
+Exp: According to Fisher's equation, MV = PT => 1000 * V = 4 * 1500 => V = 6000 / 1000 = 6.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: According to Tobin, holding a greater proportion of bonds and shares in a portfolio generally leads to
+A) Lower return and lower risk
+B) Higher return and higher risk
+C) No return and no risk
+D) Lower liquidity only
+Ans: B
+Exp: Tobin's portfolio balance approach states that bonds and equities offer higher expected returns than cash, but come with greater capital risk.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Lower interest rates reduce the incentive for households to
+A) Spend money
+B) Borrow loans
+C) Save money
+D) Buy houses
+Ans: C
+Exp: Lower interest rates decrease the return on savings, thereby reducing the incentive for households to save and encouraging spending/borrowing.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Mr. A keeps most of his money in savings deposits and withdraws small amounts of cash whenever needed for daily expenses. He does this, because bank deposits earn interest while cash does not. This situation is best explained in which of the following theory?
+A) Baumol's inventory approach
+B) Tobin's risk theory
+C) Quantity theory of money
+D) Fiscal deficit theory
+Ans: A
+Exp: Baumol's inventory-theoretic approach explains how individuals balance the interest foregone on holding cash against the transaction costs of converting interest-bearing deposits into cash.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The equation M = m x MB shows the relationship between which of the following?
+A) Inflation and unemployment
+B) Revenue and expenditure
+C) Imports and exports
+D) Reserve money and total money stock
+Ans: D
+Exp: In the money multiplier framework, Total Money Supply (M) is the product of the Money Multiplier (m) and Reserve Money / Monetary Base (MB).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which was the most controversial topic in Doha Agenda?
+A) Intellectual property issues
+B) Service sector issues
+C) Agriculture trade
+D) Non-agriculture trade
+Ans: C
+Exp: Agricultural subsidies and market access in agriculture were the most contentious issues between developed and developing nations in the WTO Doha Round.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: An appreciation of currency raises the price of exports because of which
+A) Imports decline and exports rise
+B) Imports rise and exports fall
+C) The quantity of exports will fall
+D) Inflation increases rapidly
+Ans: C
+Exp: Currency appreciation makes domestic goods more expensive for foreign buyers, leading to a fall in the quantity of exports.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which one from following is not the guiding principle of WTO?
+A) Special treatment
+B) Transparency and binding
+C) Encouraging development and economic reform
+D) Promoting fair competition
+Ans: A
+Exp: WTO's core principles include non-discrimination (MFN and National Treatment), predictability/transparency, promoting fair competition, and encouraging development—not arbitrary "special treatment".
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which type of exchange rate describes 'how many' units of a good or service in one country can be traded for 'one' unit of that good or service in a foreign country?
+A) Spot exchange rate
+B) Real exchange rate
+C) Nominal exchange rate
+D) Effective exchange rate
+Ans: B
+Exp: The real exchange rate measures the relative price of goods between two countries, indicating purchasing power and trade competitiveness.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: An Indian restaurant chain opening the same type of restaurant outlets in Canada is an example of
+A) Horizontal direct investment
+B) Vertical direct investment
+C) Conglomerate foreign direct investment
+D) Two-way direct foreign investment
+Ans: A
+Exp: Horizontal FDI occurs when a firm establishes the exact same type of business operation in a foreign country as it operates in its home country.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which one of the following is not the key initiative of NITI Aayog?
+A) E-Amrit
+B) Methanol Economy Programme
+C) Creation of start-up of Eco-system in agriculture and allied sector
+D) Shoonya Campaign
+Ans: C
+Exp: E-Amrit, Methanol Economy Programme, and Shoonya Campaign are NITI Aayog initiatives, whereas the agriculture start-up ecosystem initiative is led by the Ministry of Agriculture (RKVY-RAFTAAR).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which policy of the Government is introduced to facilitate data-based decisions related to integrated planning of multimodal infrastructure, thereby reducing logistics cost?
+A) Udyami Bharat
+B) Start-up India Programme
+C) Industrial Corridor Development Programme
+D) PM Gati Shakti National Master Plan
+Ans: D
+Exp: PM Gati Shakti is a digital platform bringing together 16 ministries for integrated planning and coordinated implementation of multimodal infrastructure connectivity projects.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Considering the Ad valorem tariff to be 15% on imported cars. What will be the increase in tariff when the price of the imported cars increases from Rs. 60 Lakhs to Rs. 90 Lakhs?
+A) Rs. 3.00 Lakh
+B) Rs. 1.50 Lakh
+C) Rs. 6.00 Lakh
+D) Rs. 4.50 Lakh
+Ans: D
+Exp: Increase in price = 90 Lakhs - 60 Lakhs = 30 Lakhs. Increase in 15% ad valorem tariff = 15% of 30 Lakhs = Rs. 4.50 Lakhs.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: A commercial bank has Net Demand and Time Liabilities (NDTL) of Rs. 1,800 Crores. The RBI raises the Cash Reserve Ratio (CRR) from 3% to 4.5%. What is the additional amount, the bank must mandatorily maintain with RBI?
+A) Rs. 54 Crores
+B) Rs. 81 Crores
+C) Rs. 18 Crores
+D) Rs. 27 Crores
+Ans: D
+Exp: Increase in CRR = 4.5% - 3% = 1.5%. Additional CRR amount = 1.5% of 1,800 Crores = Rs. 27 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not a major macroeconomic factor?
+A) Stage of business cycle
+B) Market structure and pricing policy
+C) Social and political environment
+D) The type of economic system
+Ans: B
+Exp: Market structure and pricing policy relate to individual firms and industries, making them microeconomic factors rather than macroeconomic ones.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Absence of Government interference, is a feature of which form of economy?
+A) Mixed economy
+B) Capitalist economy
+C) Socialist economy
+D) Centrally planned economy
+Ans: B
+Exp: A pure capitalist (laissez-faire) economy operates on free market forces without government interference.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the categories of business issues can be solved with the application of Micro Economics Theories?
+A) Internal or environmental issues
+B) External or environmental issues
+C) External or operational issues
+D) Internal or operational issues
+Ans: D
+Exp: Microeconomics deals with internal or operational issues within a firm's control, such as product pricing, cost analysis, and resource allocation.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is not a characteristic of a Socialist economy?
+A) Collective ownership
+B) Economic planning
+C) Consumer choice
+D) Relatively equal income distribution
+Ans: C
+Exp: In a socialist economy, production is decided by a central planning authority, restricting consumer sovereignty and choice.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which one of the following is not the main characteristic of Indifference curve?
+A) Indifference curves slope downward to the right
+B) Indifference curves are always convex to the origin
+C) Indifference curves can never intersect each other
+D) Indifference curves will always touch either axes
+Ans: D
+Exp: An indifference curve never touches either the X-axis or Y-axis because it assumes the consumer buys a combination of both goods.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: If cross price elasticity between two goods A and B is (-ve) 1.20 and the price of goods B rises by 25%, how will the demand for goods A change?
+A) (-ve) 25%
+B) (+ve) 30%
+C) (+ve) 20%
+D) (-ve) 30%
+Ans: D
+Exp: Ec = (% change in Qty of A) / (% change in Price of B) => -1.20 = (% change in Qty of A) / 25% => % change in Qty of A = -30%.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The price of a commodity rises from Rs. 50 to Rs. 60 per unit. Calculate the price elasticity of demand when the original demand is 25 units and the new quantity demanded is 15 units.
+A) -0.50
+B) -2.00
+C) +1.00
+D) +1.50
+Ans: B
+Exp: Ep = (ΔQ / ΔP) * (P / Q) = (-10 / 10) * (50 / 25) = -1 * 2 = -2.00.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Initiating business enterprise and resource coordination is a function of which of the following factor of production?
+A) Capital
+B) Labour
+C) Entrepreneur
+D) Land
+Ans: C
+Exp: The entrepreneur initiates the business, mobilizes and coordinates all other factors of production, and bears uncertainty.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following costs (like wages, material, rent, interest, etc.) involving actual financial expenditure and are recorded in the books of accounts?
+A) Opportunity costs
+B) Economic costs
+C) Outlay costs
+D) Replacement cost
+Ans: C
+Exp: Outlay (or explicit) costs involve actual cash expenditure on factors of production and are recorded in financial accounting books.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Training of young men as apprentices resulting into contribution in skill creation for economic growth and development, is related with which of the following enterprise's objective?
+A) Social
+B) Human
+C) National
+D) Organic
+Ans: C
+Exp: National objectives involve contributing towards national goals like skill development, self-reliance, and economic growth of the country.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: "An enterprise can survive only if it is able to produce and distribute products or services at a price which enables it to recover its costs". This statement is related with which of the following enterprise's objective?
+A) Economic objective
+B) Social objective
+C) Organic objective
+D) National objective
+Ans: C
+Exp: Organic objectives relate to the survival, stability, and growth of the business enterprise itself, which requires recovering costs.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Under the Law of Variable Proportions, Stage III refers to
+A) Stage of Diminishing Returns
+B) Stage of Negative Returns
+C) Stage of Increasing Returns
+D) Stage of Positive Returns
+Ans: B
+Exp: In Stage III of the Law of Variable Proportions, Total Product starts declining and Marginal Product becomes negative.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which form of the market is called a free market where there are no stipulations on the transactions?
+A) Retail market
+B) Unregulated market
+C) Whole sale market
+D) Long period market
+Ans: B
+Exp: An unregulated market is free from government intervention, price ceilings, or transaction restrictions.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Prices of goods express their ______ value.
+A) Sale
+B) Purchase
+C) Historic
+D) Exchange
+Ans: D
+Exp: In economics, price is the monetary expression of the exchange value of a commodity.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Regional markets are based on which type of market classification?
+A) Type of competition
+B) Geographical area
+C) Nature of transaction
+D) Regulation
+Ans: B
+Exp: Markets classified as local, regional, national, and international are categorized on the basis of geographical area.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which type of market structure differs only in one respect to the situations where there are many sellers offering differentiated products to many buyers?
+A) Perfect competition
+B) Monopoly
+C) Monopolistic competition
+D) Oligopoly
+Ans: C
+Exp: Monopolistic competition features many buyers and sellers like perfect competition, differing primarily because firms sell differentiated products.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Price elasticity of demand of a firm will be infinite under which type of market?
+A) Perfect competition
+B) Monopolistic competition
+C) Oligopoly
+D) Monopoly
+Ans: A
+Exp: Under perfect competition, an individual firm is a price taker facing a horizontal demand curve, making price elasticity of demand infinite.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In which of the following market there is no wastage of resources?
+A) Oligopoly
+B) Monopolistic competition
+C) Monopoly
+D) Perfect competition
+Ans: D
+Exp: Under perfect competition, firms produce at the minimum point of their long-run average cost curve (P = MC = minimum LAC), ensuring optimum allocation without resource wastage.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following is correctly identified as an internal (endogenous) cause of business cycles?
+A) Post-war reconstruction
+B) Technology shocks
+C) Fluctuations in effective demand
+D) Natural factors such as droughts and floods
+Ans: C
+Exp: Fluctuations in effective demand, investment, and money supply are internal (endogenous) factors generated within the economic system.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: If nominal GDP is higher than real GDP in a given year, which of the following will be true?
+A) GDP deflator is exactly 100
+B) GDP deflator is less than 100
+C) GDP deflator is greater than 100
+D) Nominal GDP and real GDP are equal in the base year only
+Ans: C
+Exp: GDP Deflator = (Nominal GDP / Real GDP) * 100. When Nominal GDP > Real GDP, the ratio exceeds 1, making the GDP deflator greater than 100.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: According to the Keynesian Theory of determination of national income, the equilibrium output occurs when
+A) Planned investment equals actual investment only
+B) Government expenditure equals tax revenue
+C) The desired amount of output demanded by all the agents in economy exactly equals the amount produced in a given time
+D) Saving equals taxation
+Ans: C
+Exp: Macroeconomic equilibrium in the Keynesian model occurs where planned Aggregate Demand (desired expenditure) equals Aggregate Supply (output produced).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: In a simple two-sector model of determination of national income, which of the following expression is fully correct in respect of circular flow?
+A) Household income = Household saving = Value of output
+B) Factor payments = Household income = Household expenditure = Total receipts of firms = Value of output
+C) Household income = Taxes = Government expenditure
+D) Investment = Saving = Government expenditure
+Ans: B
+Exp: In a two-sector economy without leakages, total value of output equals factor payments to households, which equals household consumption expenditure and firm receipts.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: What will be the value of average propensity to save when C = 800 at Y = 4000?
+A) APS = 0.8
+B) APS = 0.2
+C) APS = 5
+D) APS = -0.8
+Ans: A
+Exp: Note: In the official ICAI Sept 2026 key, Option (A) is marked; mathematically, Saving (S) = Y - C = 4000 - 800 = 3200, so APS = S / Y = 3200 / 4000 = 0.8.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following statements about the value of the investment multiplier is correct?
+A) It is inversely related to the Marginal Propensity to Consume (MPC)
+B) It equals 1/MPC
+C) It equals 1/MPS
+D) It is unaffected by leakages such as saving and taxes
+Ans: C
+Exp: The investment multiplier K = 1 / (1 - MPC) = 1 / MPS, showing an inverse relationship with the Marginal Propensity to Save.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Fiscal policy is the deliberate policy of the Government under which it uses which of the following instruments:
+A) Bank rate, open market operations and changes in CRR to influence credit and money supply
+B) Public Expenditure, taxation and public borrowing to influence aggregate demand, output and employment
+C) Devaluation and revaluation of currency to influence exports and imports
+D) Wage and price controls imposed by the government to curb inflation
+Ans: B
+Exp: Fiscal policy uses government spending, taxation, and public borrowing to regulate aggregate demand and economic stability.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given the consumption function C = 12 + 0.75Y, and Investment is 188, determine the equilibrium level of income?
+A) 620
+B) 750
+C) 820
+D) 800
+Ans: D
+Exp: At equilibrium, Y = C + I => Y = 12 + 0.75Y + 188 => 0.25Y = 200 => Y = 200 / 0.25 = 800.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The tariffs that aim to offset the artificially low prices charged by exporters who enjoy export subsidies and tax concessions offered by the governments in their home country is known as
+A) Free trade policy
+B) Countervailing duty
+C) Import quota
+D) Export restriction
+Ans: B
+Exp: Countervailing duties (CVDs) are import tariffs imposed to neutralize the negative effects of foreign government export subsidies.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The Monetary Policy Framework Agreement is an agreement between which of the following?
+A) RBI and commercial banks
+B) Government of India and RBI
+C) Government of India and SEBI
+D) RBI and IMF
+Ans: B
+Exp: The Monetary Policy Framework Agreement is signed between the Government of India and the Reserve Bank of India (RBI) to maintain price stability.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: With substantial FDI in developing countries there is a strong possibility of emergence of a ______ with a developed foreign sector and under developed domestic sector.
+A) Circular economy
+B) Welfare economy
+C) Mixed economy
+D) Dual economy
+Ans: D
+Exp: Heavy FDI concentration in select modern sectors while traditional domestic sectors lag behind creates a dualistic economic structure (dual economy).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: A company is producing Trucks and starts manufacturing cars using the same production capacities without obtaining a new licence. This reform is referred to as
+A) Liberalisation
+B) Privatization
+C) Disinvestment
+D) Broad-banding
+Ans: D
+Exp: Broad-banding allowed industrial firms to diversify and adjust their product mix within existing licensed capacity without applying for a fresh industrial license.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The fragile political situation along with the crises in the economic front ballooned into what may be called as
+A) Crisis of war
+B) Crisis of confidence
+C) Crisis of production
+D) Crisis of leadership
+Ans: B
+Exp: During the 1991 balance of payments crisis, political instability and depleting forex reserves led to a severe "crisis of confidence" among international lenders and NRIs.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The status of Indian Economy during pre-independence period (1850-1947) was
+A) Prosperous and self-reliant
+B) Like an under developed country
+C) Like a developing country
+D) Like a developed country
+Ans: A
+Exp: Note: In the official ICAI Sept 2026 answer key, Option (A) is marked (referring to India's historical reputation before colonial deindustrialization, though British rule left it stagnant/underdeveloped by 1947).
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The economic reforms of 1991 were introduced in India under the government led by whom?
+A) P.V. Narasimha Rao
+B) Indira Gandhi
+C) Rajiv Gandhi
+D) Atal Bihari Vajpayee
+Ans: A
+Exp: The New Economic Policy (LPG reforms) of 1991 was launched under Prime Minister P.V. Narasimha Rao with Dr. Manmohan Singh as Finance Minister.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which programme is designed to ensure world class industrial infrastructure which would attract cutting edge technology and boost FDI and local investment in the textile sector?
+A) PM MITRA
+B) Start-up India
+C) Foreign Investment Promotion Board (FIPB)
+D) Udyami Bharat
+Ans: A
+Exp: PM Mega Integrated Textile Region and Apparel (PM MITRA) parks aim to create modern integrated infrastructure for the textile value chain.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Under which scheme a manufacturing firm receives incentives to enhance India's manufacturing capabilities and export competitiveness in key sectors?
+A) Production Linked Incentive (PLI) Scheme
+B) Remission of Duties and Taxes on Export Products (RODTEP)
+C) PM Gati Shakti
+D) FAME India Scheme
+Ans: A
+Exp: The Production Linked Incentive (PLI) scheme provides financial incentives to companies based on incremental sales of goods manufactured in India.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which programme acts as the facilitator for ideas and innovation in the country?
+A) Industrial Corridor Development Programme
+B) Start-up India Programme
+C) National Logistics Policy
+D) Foreign Investment Facilitation Portal
+Ans: B
+Exp: The Start-up India Programme nurtures innovation, entrepreneurship, and startup ecosystems across the country.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: A vertical demand curve parallel to the Y-axis is indicative of which of the following numerical value of elasticity of demand?
+A) Ep = 0
+B) Ep = Infinity
+C) Ep = 1
+D) Ep > 1
+Ans: A
+Exp: A vertical demand curve indicates zero elasticity (Ep = 0) as quantity demanded does not change with price.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Consider the statements about the redistribution function of the government: 1. It concerns 'for whom' to produce. 2. It is implemented only through progressive taxation. 3. It aims at equality of income and wealth. Which are correct?
+A) 1 and 3 only
+B) 1 and 2 only
+C) 2 and 3 only
+D) 1, 2 and 3
+Ans: A
+Exp: Redistribution is achieved through both progressive taxation and public expenditure/welfare schemes, making statement 2 incorrect.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: India faced an unusual challenging external environment following the Russia-Ukraine war due to: I. Increased crude/commodity prices, II. Tighter financial conditions, III. Release of inflationary pressures. Select correct option:
+A) I and II
+B) II and III
+C) I and III
+D) I, II and III
+Ans: A
+Exp: Factors I, II, and II directly capture the external macroeconomic shocks caused by the conflict.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: The concept where a society decides how much savings and investments to make for future progress instead of utilizing all resources for current consumption is linked with which central economic problem?
+A) What provisions (if any) are to be made for economic growth
+B) For whom to produce
+C) What to produce
+D) How to produce
+Ans: A
+Exp: Making provisions for capital accumulation and future progress addresses the problem of economic growth.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given Total Utility values for units 0, 1, 2, 3, 4 are 0, 25, 32, 36, and 40 respectively, at which unit is Total Utility equal to Marginal Utility numerically?
+A) 1
+B) 2
+C) 3
+D) 4
+Ans: A
+Exp: At unit 1, TU = 25 and MU = 25 - 0 = 25, making TU equal to MU.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given Gross Value Added at Market Price (GVAmp) = 5,800 and Consumption of fixed capital = 620, calculate Net Domestic Product at Market Price (NDPmp).
+A) 6,800
+B) 5,180
+C) 5,800
+D) 6,420
+Ans: B
+Exp: NDPmp = GVAmp - Depreciation = 5,800 - 620 = 5,180 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+---
+
+Q: Given Sales = 7,200, Opening Stock = 1,800, Closing Stock = 1,400, and GVAmp = 5,800, Rent = 480, Interst = 360, NIT = 1100, Depreciation = 620  calculate amount of Intermediate Consumption.
+A) 7,200
+B) 6,800
+C) 1,000
+D) 1,200
+Ans: C
+Exp: Value of Output = Sales + Change in Stock = 7200 + (1400 - 1800) = 6800. Intermediate Consumption = Value of Output - GVAmp = 6800 - 5800 = 1000 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given Borrowings = 21,100 Cr, Interest Payments = 4,600 Cr, Revenue Expenditure = 37,800 Crores, Capital Receipts (excluding borrowings) = 9,200 Cr  how much is the Primary Deficit?
+A) 16,500 Crores
+B) 21,100 Crores
+C) 25,500 Crores
+D) 20,900 Crores
+Ans: A
+Exp: Primary Deficit = Fiscal Deficit - Interest Payments = 21,100 - 4,600 = 16,500 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given Revenue Receipts = 32,000 Cr, Revenue Expenditure = 37,800 Cr,  Borrowings = 21,100 Cr, Interest Payments = 4,600 Cr, Capital Receipts (excluding borrowings) how much is the Revenue Deficit?
+A) 3,200 Crores
+B) 4,200 Crores
+C) 5,800 Crores
+D) 7,600 Crores
+Ans: C
+Exp: Revenue Deficit = Revenue Expenditure - Revenue Receipts = 37,800 - 32,000 = 5,800 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Given Total expenditure = 1,45,000, Revenue receipts = 78,000, and Capital receipts (excluding borrowings) = 22,000, calculate the fiscal deficit.
+A) 45,000 Crores
+B) 67,000 Crores
+C) 1,22,000 Crores
+D) 1,00,000 Crores
+Ans: A
+Exp: Fiscal Deficit = Total Expenditure - (Revenue Receipts + Non-debt Capital Receipts) = 145000 - (78000 + 22000) = 45,000 Crores.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Assertion (A): Voluntary Export Restraints (VERs) are imposed by importing countries. Reason (R): VERs are formal legal quotas enforced through legislation.
+A) Both (A) and (R) are true
+B) (A) is false but (R) is true
+C) (A) is true but (R) is false
+D) Both (A) and (R) are false
+Ans: D
+Exp: VERs are requested by importing countries but administered voluntarily by exporting countries, and they are informal agreements rather than formal legislative quotas.
+Sub: Business Economics - Sept 26
+
+---
+
+Q: Which of the following are Non-Technical Measures in international trade? I. Import Quotas, II. Sanitary and Phytosanitary (SPS) Measures, III. Price Control Measures, IV. Embargo.
+A) I, II and III
+B) I, II and IV
+C) I, III and IV
+D) II and III
+Ans: C
+Exp: Import quotas, price controls, and embargoes are commercial non-tariff measures, whereas SPS measures are technical barriers to trade.
+Sub: Business Economics - Sept 26
