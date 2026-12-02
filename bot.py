@@ -676,17 +676,15 @@ async def mocktest_callback_handler(update: Update, context: ContextTypes.DEFAUL
         }
 
         subject_name = state.get("current_subject", "Business Economics")
+        
+        # 🎯 Clean, short & professional ready card (No unwanted group/channel links)
         ready_card = (
             f"🎲 Get ready for the quiz '<b>{friendly_title}</b>'\n\n"
             f"<i><b>{subject_name}</b></i>\n"
-            "━━━━━━━━━━━━━━━━━━━━━━ 🌸 <b>Future</b>\n"
-            "<b>CA Minds Quiz</b> 🌸\n"
-            "━━━━━━━━━━━━━━━━━━━━━━ 🎯\n"
-            f"<b>{subject_name.upper()} QUIZ ALERT</b> 📉 ✨ <i>Level Up Your Concept Game!</i> 📚 <b>Subject:</b> {subject_name} — {friendly_title} 💡 <b>Topic:</b> CA Foundation Preparation 📝 <b>Format:</b> MCQs ({seconds} sec per)\n"
-            "━━━━━━━━━━━━━━━━━━━━━━ ⚡ ━━━━━━━━━━━━━━━━━━━━━━\n"
-            "🔥 <i>“Let's build your staircase to success — one perfect answer at a time!”</i> ━━━━━━━━━━━━━━━━━━━━━━ ⚡\n"
-            "━━━━━━━━━━━━━━━━━━━━━━ <b>Join Channel:-</b>\n"
-            "https://t.me/FutureCA_Minds\n\n"
+            "━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"🎯 <b>{subject_name.upper()} QUIZ ALERT</b> 📉 ✨\n"
+            f"📚 <b>Subject:</b> {subject_name} — {friendly_title}\n"
+            f"📝 <b>Format:</b> MCQs ({seconds} sec per question)\n\n"
             f"✏️ <b>{len(questions)} questions</b>\n"
             f"⏱️ <b>{seconds} seconds per question</b>\n"
             "📊 <b>Votes are visible</b> to the quiz owner\n\n"
