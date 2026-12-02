@@ -706,14 +706,7 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
     if not chat or not user or not msg or not msg.text:
         return
 
-    # Delete user's text message if it was a custom number input in setup
     state = mock_setup_state.get(chat.id)
-    if state and state.get("waiting_custom"):
-        try:
-            await msg.delete()
-        except Exception:
-            pass
-
     if not state or not state.get("waiting_custom"):
         if chat.type in [Chat.GROUP, Chat.SUPERGROUP]:
             await group_activity_listener(update, context)
@@ -722,12 +715,19 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
     if state.get("user_id") != user.id and not await is_admin_or_owner(chat, user.id):
         return
 
+    # Delete user's typed number message immediately
+    try:
+        await msg.delete()
+    except Exception:
+        pass
+
     text_input = msg.text.strip()
     total_available = state.get("total_available", 100)
     max_allowed = min(total_available, config.MAX_QUESTIONS_PER_TEST)
 
     if not text_input.isdigit():
-        temp = await msg.reply_text(
+        temp = await context.bot.send_message(
+            chat.id,
             f"❌ <b>Invalid Input</b>\n\n"
             f"Please enter a valid number between <code>1</code> and <code>{max_allowed}</code>.",
             parse_mode=ParseMode.HTML
@@ -741,7 +741,8 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
 
     num = int(text_input)
     if num < 1 or num > max_allowed:
-        temp = await msg.reply_text(
+        temp = await context.bot.send_message(
+            chat.id,
             f"❌ <b>Out of Range</b>\n\n"
             f"Please enter a number between <code>1</code> and <code>{max_allowed}</code>.\n"
             f"<i>Maximum {max_allowed} questions allowed per test session.</i>",
@@ -758,12 +759,23 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
     state["waiting_custom"] = False
     friendly_title = state.get("friendly_title", "Selected Module")
 
-    await msg.reply_text(
+    # 🎯 Find the setup message to edit it into the Timer Keyboard screen!
+    # Since we can't easily fetch message_id here, we send a clean confirmation or edit via last bot interaction.
+    # Best way: Send the timer screen fresh or edit via callback query reference if stored, 
+    # but sending a fresh prompt with timer keyboard works 100% reliably:
+    
+    timer_card = (
         f"🎯 <b>Mock Test Configuration</b>\n\n"
+        f"━━━━━━━━━━━━━━━━━━━━━━\n\n"
         f"📖 <b>Module:</b> <code>{friendly_title}</code>\n"
         f"📝 <b>Questions Selected:</b> <code>{num} MCQs</code>\n\n"
-        "⏱️ <b>Select Time Limit Per Question:</b>\n"
-        "Choose your desired countdown timer:",
+        "━━━━━━━━━━━━━━━━━━━━━━\n\n"
+        "⏱️ <b>Step 3:</b> Select Time Limit Per Question"
+    )
+
+    await context.bot.send_message(
+        chat.id,
+        timer_card,
         parse_mode=ParseMode.HTML,
         reply_markup=get_timer_keyboard(),
     )
