@@ -40,6 +40,7 @@ qm = QuestionsManager()
 
 active_mock_tests: Dict[int, Dict[str, Any]] = {}
 mock_setup_state: Dict[int, Dict[str, Any]] = {}
+pending_ready_tests: Dict[int, Dict[str, Any]] = {}  # 🎯 Ready screen & participants tracking
 poll_to_mock_chat: Dict[str, int] = {}
 import_sessions: Dict[int, Dict[str, Any]] = {}
 
@@ -286,22 +287,40 @@ async def mocktest_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     if not chat or not user or not update.message:
         return
 
+    # 🎯 Automatically delete the /mocktest command message in both DM and Groups
+    try:
+        await update.message.delete()
+    except Exception:
+        pass
+
     if chat.type in [Chat.GROUP, Chat.SUPERGROUP]:
         if not await is_admin_or_owner(chat, user.id):
-            await update.message.reply_text(
+            temp_msg = await context.bot.send_message(
+                chat.id,
                 "⛔ <b>Permission Denied</b>\n\n"
                 "<i>Only Group Administrators can initiate mock tests in groups. "
                 "You can practice privately by messaging the bot directly!</i>",
                 parse_mode=ParseMode.HTML,
             )
+            await asyncio.sleep(5)
+            try:
+                await temp_msg.delete()
+            except Exception:
+                pass
             return
 
-    if chat.id in active_mock_tests:
-        await update.message.reply_text(
-            "⚠️ <b>Mock Test Already in Progress!</b>\n\n"
+    if chat.id in active_mock_tests or chat.id in pending_ready_tests:
+        temp_msg = await context.bot.send_message(
+            chat.id,
+            "⚠️ <b>Mock Test Already in Progress or Setup Pending!</b>\n\n"
             "Please wait for the current test to conclude, or use <code>/stoptest</code> to cancel it.",
             parse_mode=ParseMode.HTML,
         )
+        await asyncio.sleep(5)
+        try:
+            await temp_msg.delete()
+        except Exception:
+            pass
         return
 
     mock_setup_state[chat.id] = {"user_id": user.id, "chat_id": chat.id, "waiting_custom": False}
@@ -313,7 +332,8 @@ async def mocktest_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         "📚 <b>Step 1:</b> Select Your Subject Below"
     )
 
-    await update.message.reply_text(
+    await context.bot.send_message(
+        chat.id,
         setup_text,
         parse_mode=ParseMode.HTML,
         reply_markup=get_subject_portal_keyboard(),
@@ -386,6 +406,35 @@ async def mocktest_callback_handler(update: Update, context: ContextTypes.DEFAUL
         await finish_mock_test(context, chat.id)
         return
 
+    # ----------------- 🎯 READY BUTTON HANDLER ----------------- #
+    if data == "m_ready_click":
+        pending = pending_ready_tests.get(chat.id)
+        if not pending:
+            await query.answer("⚠️ This setup has expired or already started.", show_alert=True)
+            return
+
+        ready_users = pending["ready_users"]
+        if user.id not in ready_users:
+            ready_users.add(user.id)
+
+        is_group = chat.type in [Chat.GROUP, Chat.SUPERGROUP]
+        min_required = 1 if not is_group else 2
+
+        if len(ready_users) < min_required:
+            names_str = f"{len(ready_users)}/{min_required} Ready"
+            kb = InlineKeyboardMarkup([[InlineKeyboardButton(f"I am ready! ({names_str})", callback_data="m_ready_click")]])
+            try:
+                await query.edit_message_reply_markup(reply_markup=kb)
+            except Exception:
+                pass
+            await query.answer(f"👍 You are marked ready! Waiting for {min_required - len(ready_users)} more user(s)...", show_alert=False)
+            return
+        else:
+            # Threshold met! Remove from pending and start 3-2-1 countdown animation
+            pending_ready_tests.pop(chat.id, None)
+            await start_ready_countdown_and_test(context, chat, pending)
+            return
+
     state = mock_setup_state.get(chat.id)
     if not state:
         await query.edit_message_text(
@@ -407,6 +456,7 @@ async def mocktest_callback_handler(update: Update, context: ContextTypes.DEFAUL
     # Cancel
     if data == "mch_cancel":
         mock_setup_state.pop(chat.id, None)
+        pending_ready_tests.pop(chat.id, None)
         await query.edit_message_text(
             "❌ <b>Mock Test Setup Cancelled</b>\n\n"
             "<i>You can start a new test anytime with /mocktest</i>",
@@ -596,7 +646,7 @@ async def mocktest_callback_handler(update: Update, context: ContextTypes.DEFAUL
         )
         return
 
-    # Timer Selected -> START TEST
+    # Timer Selected -> SHOW THE "I AM READY!" SCREEN (Like Quiz Bot!)
     if data.startswith("mtim_"):
         seconds = int(data.replace("mtim_", ""))
         ch_key = state.get("chapter_key", "all_mixed")
@@ -614,42 +664,41 @@ async def mocktest_callback_handler(update: Update, context: ContextTypes.DEFAUL
             )
             return
 
-        session = {
+        # Save session in pending ready state
+        pending_ready_tests[chat.id] = {
             "chat_id": chat.id,
             "chapter_key": ch_key,
             "friendly_title": friendly_title,
             "questions": questions,
             "total_questions": len(questions),
-            "current_index": 0,
             "time_per_question": seconds,
-            "scores": {},
-            "current_poll_id": None,
-            "current_message_id": None,
-            "question_start_time": 0.0,
-            "unanswered_streak": 0,
-            "current_question_answered": False,
-            "is_paused": False,
+            "ready_users": set(),
         }
-        active_mock_tests[chat.id] = session
 
-        start_card = (
-            "🚀 <b>Mock Test Starting Now!</b>\n\n"
-            "━━━━━━━━━━━━━━━━━━━━━━\n"
-            f"📑 <b>Module:</b> <code>{friendly_title}</code>\n"
-            f"📝 <b>Questions:</b> <code>{len(questions)} MCQs</code>\n"
-            f"⏱️ <b>Time Per Question:</b> <code>{seconds} seconds</code>\n"
-            "━━━━━━━━━━━━━━━━━━━━━━\n\n"
-            "🎯 <i>Get ready! First question arriving in 3 seconds...</i>\n\n"
-            "💡 <b>Tip:</b> Answer each poll before the timer expires!"
+        subject_name = state.get("current_subject", "Business Economics")
+        ready_card = (
+            f"🎲 Get ready for the quiz '<b>{friendly_title}</b>'\n\n"
+            f"<i><b>{subject_name}</b></i>\n"
+            "━━━━━━━━━━━━━━━━━━━━━━ 🌸 <b>Future</b>\n"
+            "<b>CA Minds Quiz</b> 🌸\n"
+            "━━━━━━━━━━━━━━━━━━━━━━ 🎯\n"
+            f"<b>{subject_name.upper()} QUIZ ALERT</b> 📉 ✨ <i>Level Up Your Concept Game!</i> 📚 <b>Subject:</b> {subject_name} — {friendly_title} 💡 <b>Topic:</b> CA Foundation Preparation 📝 <b>Format:</b> MCQs ({seconds} sec per)\n"
+            "━━━━━━━━━━━━━━━━━━━━━━ ⚡ ━━━━━━━━━━━━━━━━━━━━━━\n"
+            "🔥 <i>“Let's build your staircase to success — one perfect answer at a time!”</i> ━━━━━━━━━━━━━━━━━━━━━━ ⚡\n"
+            "━━━━━━━━━━━━━━━━━━━━━━ <b>Join Channel:-</b>\n"
+            "https://t.me/FutureCA_Minds\n\n"
+            f"✏️ <b>{len(questions)} questions</b>\n"
+            f"⏱️ <b>{seconds} seconds per question</b>\n"
+            "📊 <b>Votes are visible</b> to the quiz owner\n\n"
+            "🏁 Press the button below when you are ready.\n"
+            "Send <code>/stoptest</code> to stop it."
         )
 
-        await query.edit_message_text(start_card, parse_mode=ParseMode.HTML)
-        context.application.job_queue.run_once(
-            send_mocktest_question_job,
-            when=config.MOCK_TEST_START_DELAY_SECONDS,
-            data=chat.id,
-            name=get_mock_job_name(chat.id),
-        )
+        min_req = 1 if chat.type == Chat.PRIVATE else 2
+        btn_text = f"I am ready! (0/{min_req} Ready)" if chat.type in [Chat.GROUP, Chat.SUPERGROUP] else "I am ready!"
+        ready_markup = InlineKeyboardMarkup([[InlineKeyboardButton(btn_text, callback_data="m_ready_click")]])
+
+        await query.edit_message_text(ready_card, parse_mode=ParseMode.HTML, reply_markup=ready_markup)
 
 
 async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -659,7 +708,14 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
     if not chat or not user or not msg or not msg.text:
         return
 
+    # Delete user's text message if it was a custom number input in setup
     state = mock_setup_state.get(chat.id)
+    if state and state.get("waiting_custom"):
+        try:
+            await msg.delete()
+        except Exception:
+            pass
+
     if not state or not state.get("waiting_custom"):
         if chat.type in [Chat.GROUP, Chat.SUPERGROUP]:
             await group_activity_listener(update, context)
@@ -673,21 +729,31 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
     max_allowed = min(total_available, config.MAX_QUESTIONS_PER_TEST)
 
     if not text_input.isdigit():
-        await msg.reply_text(
+        temp = await msg.reply_text(
             f"❌ <b>Invalid Input</b>\n\n"
             f"Please enter a valid number between <code>1</code> and <code>{max_allowed}</code>.",
             parse_mode=ParseMode.HTML
         )
+        await asyncio.sleep(4)
+        try:
+            await temp.delete()
+        except Exception:
+            pass
         return
 
     num = int(text_input)
     if num < 1 or num > max_allowed:
-        await msg.reply_text(
+        temp = await msg.reply_text(
             f"❌ <b>Out of Range</b>\n\n"
             f"Please enter a number between <code>1</code> and <code>{max_allowed}</code>.\n"
             f"<i>Maximum {max_allowed} questions allowed per test session.</i>",
             parse_mode=ParseMode.HTML
         )
+        await asyncio.sleep(4)
+        try:
+            await temp.delete()
+        except Exception:
+            pass
         return
 
     state["count"] = num
@@ -702,6 +768,51 @@ async def custom_count_text_handler(update: Update, context: ContextTypes.DEFAUL
         "Choose your desired countdown timer:",
         parse_mode=ParseMode.HTML,
         reply_markup=get_timer_keyboard(),
+    )
+
+
+# ----------------- 🎯 DYNAMIC 3-2-1 COUNTDOWN ANIMATION & START ----------------- #
+async def start_ready_countdown_and_test(context: ContextTypes.DEFAULT_TYPE, chat: Chat, pending: Dict[str, Any]) -> None:
+    chat_id = chat.id
+    try:
+        msg = await context.bot.send_message(chat_id=chat_id, text="3️⃣ **GET READY...**", parse_mode=ParseMode.MARKDOWN)
+        await asyncio.sleep(1)
+        await msg.edit_text("2️⃣ **SET...**")
+        await asyncio.sleep(1)
+        await msg.edit_text("1️⃣ **SET... GO! 🚀**")
+        await asyncio.sleep(1)
+        try:
+            await msg.delete()
+        except Exception:
+            pass
+    except Exception as e:
+        logger.error(f"Error during countdown animation: {e}")
+
+    # Initialize active session
+    session = {
+        "chat_id": chat_id,
+        "chapter_key": pending["chapter_key"],
+        "friendly_title": pending["friendly_title"],
+        "questions": pending["questions"],
+        "total_questions": pending["total_questions"],
+        "current_index": 0,
+        "time_per_question": pending["time_per_question"],
+        "scores": {},
+        "current_poll_id": None,
+        "current_message_id": None,
+        "question_start_time": 0.0,
+        "unanswered_streak": 0,
+        "current_question_answered": False,
+        "is_paused": False,
+    }
+    active_mock_tests[chat_id] = session
+
+    # Trigger first question immediately
+    context.application.job_queue.run_once(
+        send_mocktest_question_job,
+        when=0.5,
+        data=chat_id,
+        name=get_mock_job_name(chat_id),
     )
 
 
@@ -955,32 +1066,54 @@ async def stoptest_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     if not chat or not user or not update.message:
         return
 
+    # Delete command
+    try:
+        await update.message.delete()
+    except Exception:
+        pass
+
     if not await is_admin_or_owner(chat, user.id):
-        await update.message.reply_text(
+        temp = await update.message.reply_text(
             "⛔ <b>Permission Denied</b>\n\n"
             "<i>Only Group Administrators or Bot Owner can stop an active mock test.</i>",
             parse_mode=ParseMode.HTML
         )
+        await asyncio.sleep(4)
+        try:
+            await temp.delete()
+        except Exception:
+            pass
         return
 
-    if chat.id in active_mock_tests:
+    if chat.id in active_mock_tests or chat.id in pending_ready_tests:
         active_mock_tests.pop(chat.id, None)
+        pending_ready_tests.pop(chat.id, None)
         name = get_mock_job_name(chat.id)
         if context.job_queue:
             for j in context.job_queue.get_jobs_by_name(name):
                 j.schedule_removal()
-        await update.message.reply_text(
+        temp = await update.message.reply_text(
             "🛑 <b>Mock Test Stopped</b>\n\n"
             "<i>The active mock test has been cancelled successfully.</i>",
             parse_mode=ParseMode.HTML
         )
+        await asyncio.sleep(4)
+        try:
+            await temp.delete()
+        except Exception:
+            pass
     else:
         mock_setup_state.pop(chat.id, None)
-        await update.message.reply_text(
+        temp = await update.message.reply_text(
             "ℹ️ <b>No Active Test Found</b>\n\n"
             "<i>There is no mock test currently running in this chat.</i>",
             parse_mode=ParseMode.HTML
         )
+        await asyncio.sleep(4)
+        try:
+            await temp.delete()
+        except Exception:
+            pass
 
 # ----------------- AUTO-QUIZ CONTROLS ----------------- #
 
@@ -1085,7 +1218,7 @@ async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if update.message:
             bot_info = await context.bot.get_me()
             add_to_group_url = f"https://t.me/{bot_info.username}?startgroup=true"
-            developer_url = "https://t.me/Itz_gouravv"
+            developer_url = "https://t.me/Cagourav_18"
 
             keyboard = InlineKeyboardMarkup([
                 [InlineKeyboardButton("➕ Add to Your Study Group", url=add_to_group_url)],
@@ -1129,11 +1262,11 @@ async def broadcast_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     if msg.text:
         parts = msg.text.split(None, 1)
         if len(parts) > 1:
-            raw_text = parts.strip()
+            raw_text = parts[1].strip()
     elif msg.caption:
         parts = msg.caption.split(None, 1)
         if len(parts) > 1:
-            raw_text = parts.strip()
+            raw_text = parts[1].strip()
 
     if not replied and not raw_text:
         await msg.reply_text(
@@ -1361,7 +1494,7 @@ def main() -> None:
     app.add_handler(PollAnswerHandler(poll_answer_handler))
     
     # 4. Interactive Callback Queries for /mocktest & Inactivity Controls (including back navigation & pause/resume/stop)
-    app.add_handler(CallbackQueryHandler(mocktest_callback_handler, pattern=r"^m(ch|sub|cnt|tim|back|portal|pause)_"))
+    app.add_handler(CallbackQueryHandler(mocktest_callback_handler, pattern=r"^m(ch|sub|cnt|tim|back|portal|pause|(_ready))_"))
     
     # 5. Public Commands
     app.add_handler(CommandHandler("start", start_cmd))
@@ -1382,6 +1515,9 @@ def main() -> None:
     app.add_handler(CommandHandler("reload", reload_cmd))
     
     app.run_polling(allowed_updates=Update.ALL_TYPES)
+
+if __name__ == "main":
+    main()
 
 if __name__ == "__main__":
     main()
