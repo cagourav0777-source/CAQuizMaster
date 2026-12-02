@@ -775,9 +775,9 @@ async def start_ready_countdown_and_test(context: ContextTypes.DEFAULT_TYPE, cha
     try:
         msg = await context.bot.send_message(chat_id=chat_id, text="3️⃣ **GET READY...**", parse_mode=ParseMode.MARKDOWN)
         await asyncio.sleep(1)
-        await msg.edit_text("2️⃣ **SET...**")
+        await msg.edit_text("2️⃣ **SET...**", parse_mode=ParseMode.MARKDOWN)
         await asyncio.sleep(1)
-        await msg.edit_text("1️⃣ **SET... GO! 🚀**")
+        await msg.edit_text("1️⃣ **GO! 🚀**", parse_mode=ParseMode.MARKDOWN)
         await asyncio.sleep(1)
         try:
             await msg.delete()
