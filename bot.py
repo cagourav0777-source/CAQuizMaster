@@ -1218,7 +1218,7 @@ async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if update.message:
             bot_info = await context.bot.get_me()
             add_to_group_url = f"https://t.me/{bot_info.username}?startgroup=true"
-            developer_url = "https://t.me/Cagourav_18"
+            developer_url = "https://t.me/Itz_gouravv"
 
             keyboard = InlineKeyboardMarkup([
                 [InlineKeyboardButton("➕ Add to Your Study Group", url=add_to_group_url)],
